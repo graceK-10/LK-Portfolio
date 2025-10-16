@@ -1,5 +1,10 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap");
 
+@theme {
+  --font-cmu: "Merriweather", serif;
+  --font-sansAlt: "Open Sans", sans-serif;
+}
 @layer base {
   body { @apply bg-black text-gray-900; }
 }
