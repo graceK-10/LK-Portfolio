@@ -1,10 +1,23 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap");
+@import url("https://fontlibrary.org//face/cmu-serif");
 
+/* --- Tailwind theme --- */
 @theme {
-  --font-cmu: "Merriweather", serif;
-  --font-sansAlt: "Open Sans", sans-serif;
+  --font-cmu: "CMUSerifRoman", serif;
 }
+
+/* --- Base reset + global setup --- */
 @layer base {
-  body { @apply bg-black text-gray-900; }
+  html, body {
+    @apply m-0 p-0 overflow-x-hidden bg-black text-gray-900;
+  }
+
+  body {
+    @apply font-[CMUSerifRoman];
+  }
+}
+
+/* --- Optional: fallback font-family --- */
+body {
+  font-family: "CMUSerifRoman", serif;
 }

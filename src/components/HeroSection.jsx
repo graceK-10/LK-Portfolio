@@ -5,13 +5,17 @@ import { ArrowRight } from "lucide-react";
 
 const HeroSection = () => {
     return (
-        <section className="relative h-screen w-full flex items-center justify-center bg-cover bg-center"
-      style={{
-        backgroundImage: `url(${background})`, height: 900,
-      }}
-    >
+<section
+  className="relative min-h-screen w-screen overflow-hidden flex items-center justify-center bg-no-repeat"
+  style={{
+    backgroundImage: `url(${background})`,
+    backgroundSize: "110% auto",      // add 10% bleed
+    backgroundPosition: "center",
+  }}
+>
+
       <div className="relative z-10 text-center w-11/12 md:w-2/3">
-        <div className="logo-container h-70 w-70 flex items-center justify-center absolute bottom-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+        <div className="logo-container h-70 w-70 flex items-center justify-center absolute bottom-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <img
             src={logo}
             alt="Kuma Logo"
@@ -19,7 +23,7 @@ const HeroSection = () => {
           />
         </div>
 
-        <h1 className="text-white font-cmu text-5xl md:text-6xl font-semibold mb-4">
+        <h1 className="text-white font-[CMUSerifRoman] text-5xl md:text-8xl mb-4 mt-8">
           Welcome to <span className="italic">Kuma Living</span>
         </h1>
 
