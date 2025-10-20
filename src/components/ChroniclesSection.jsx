@@ -44,15 +44,15 @@ const ChroniclesSection = () => {
           {articles.map((article, index) => (
             <div
               key={index}
-              className="bg-white/20 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/30 transition text-black text-center"
+              className="bg-white/70 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/30 transition text-black text-center"
             >
-              <p className="font-light text-gray-900 mb-3">{article.category}</p>
+              <p className="font-light text-[#343434] mb-3">{article.category}</p>
               <img
                 src={article.images}
                 alt={article.title}
                 className="w-full h-64 object-cover brightness-90 group-hover:brightness-75 transition duration-300 rounded-2xl"
               />
-              <h3 className="font-semibold text-gray-800">{article.title}</h3>
+              <h3 className="font-semibold text-black">{article.title}</h3>
             </div>
           ))}
         </div>
