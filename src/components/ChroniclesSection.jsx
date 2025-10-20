@@ -26,7 +26,7 @@ const ChroniclesSection = () => {
 
   return (
     <section
-      className="relative min-h-screen flex flex-col items-center justify-center text-white bg-cover bg-center"
+      id ="chronicles" className="relative min-h-screen flex flex-col items-center justify-center text-white bg-cover bg-center"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
 

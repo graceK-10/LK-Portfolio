@@ -54,7 +54,7 @@ const ChroniclesSection = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
-          <button className="bg-[#343434] px-8 py-2 text-[#ffd700]">
+          <button className="bg-[#343434] px-8 py-2 text-[#ffd700] hover:bg-[#3b3b3b]">
             VIEW ALL GENERAL ARTICLES
           </button>
         </div>

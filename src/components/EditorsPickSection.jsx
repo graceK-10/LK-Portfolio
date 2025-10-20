@@ -5,7 +5,7 @@ import painBalm from '../assets/images/pain_balm.png'
 
 const AboutUsSection = () => {
   return (
-    <section className="relative h-full w-full flex items-center justify-center bg-cover bg-center">
+    <section id="editor" className="relative h-full w-full flex items-center justify-center bg-cover bg-center">
       <div className="absolute inset-0">
         <video
           src={backgroundVideo}
@@ -79,9 +79,9 @@ const AboutUsSection = () => {
             to finding balance in all aspects of life.
           </p>
 
-          <button className="border border-gray-800 px-6 py-2 hover:bg-gray-800 hover:text-white transition block mx-auto">
+          <a href="#chronicles" className="border border-gray-800 px-6 py-2 hover:bg-gray-800 hover:text-white transition block mx-auto">
             Read The Latest News
-          </button>
+          </a>
         </div>
       </div>
     </section>

@@ -53,7 +53,7 @@ const VoicesSection = () => {
                 key={voice.name}
                 className="flex flex-col items-center rounded-t-[8rem] overflow-hidden text-white"
               >
-              <div className='bg-[#1b331a] rounded-t flex justify-center w-full'>
+              <div className='bg-[#1b331a] flex justify-center w-full'>
                 <div className="w-[80%] aspect-[3/4] overflow-hidden rounded-t-[8rem] flex justify-center items-center bg-[#223d20] mt-8 object-center">
                   <img
                     src={voice.image}

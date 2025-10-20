@@ -8,3 +8,22 @@
 @layer base {
   body { @apply bg-black text-gray-900; }
 }
+
+html { scroll-behavior: smooth; }
+
+
+/* @keyframes scrollRight {
+  0% {
+    transform: translateX(0);
+    transform: translateX(-current * 100%);
+
+  }
+  100% {
+    transition: transform 1s ease-in-out;
+  }
+}
+
+.animate-scrollRight {
+  animation: scrollRight 10s linear infinite;
+} */
+
