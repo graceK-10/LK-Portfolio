@@ -4,6 +4,7 @@
 import HeroSection from './components/HeroSection'
 import AboutUsSection from './components/AboutUsSection'
 import EditorsPickSection from './components/EditorsPickSection'
+import ChroniclesSection from './components/ChroniclesSection'
 // import './App.css'
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
       <HeroSection />
         <AboutUsSection/>   
         <EditorsPickSection/>
+        <ChroniclesSection/>
       </div>    
       
     </>

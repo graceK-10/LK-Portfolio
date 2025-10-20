@@ -1,0 +1,73 @@
+import React from "react";
+import { ChevronDown } from "lucide-react";
+import backgroundImage from '../assets/images/Page_4_and_5_Background.png'
+import wellnessImage from '../assets/images/wellness-1.png'
+import energyDrinkImage from '../assets/images/energy_drink.png'
+import egoDeathImage from '../assets/images/ego-death.png'
+
+const ChroniclesSection = () => {
+  const articles = [
+    {
+      category: "People are Talking About",
+      title: "The Benefits of Psychedelic therapy",
+      images: wellnessImage
+    },
+    {
+      category: "The Living Library",
+      title: "What happens to your body when you have an energy drink",
+      images: energyDrinkImage
+    },
+    {
+      category: "Altered State",
+      title: "The Science Behind Ego Death",
+      images: egoDeathImage
+    },
+  ];
+
+  return (
+    <section
+      className="relative min-h-screen flex flex-col items-center justify-center text-white bg-cover bg-center"
+      style={{ backgroundImage: `url(${backgroundImage})` }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0"></div>
+
+      <div className="relative z-10 text-center px-6 max-w-5xl">
+        <h2 className="text-3xl md:text-5xl font-light mb-4 text-[#ffd700]">
+          The <span className="italic">Kuma</span> Chronicles
+        </h2>
+        <p className="uppercase tracking-wide text-sm md:text-base font-semibold mb-12">
+          A collection of shared wisdom, current affairs, and all things culture.
+        </p>
+
+        {/* Article Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-center">
+          {articles.map((article, index) => (
+            <div
+              key={index}
+              className="bg-white/20 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/30 transition text-black text-center"
+            >
+              <p className="font-light text-gray-900 mb-3">{article.category}</p>
+              <img
+                src={article.images}
+                alt={article.title}
+                className="w-full h-64 object-cover brightness-90 group-hover:brightness-75 transition duration-300 rounded-2xl"
+              />
+              <h3 className="font-semibold text-gray-800">{article.title}</h3>
+            </div>
+          ))}
+        </div>
+
+        {/* Scroll Prompt */}
+        <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
+          <span>Scroll to see previous articles</span>
+          <div className="mt-4 border border-[#ffd700] rounded-full p-1 animate-bounce">
+            <ChevronDown className="text-[#ffd700]" size={24} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ChroniclesSection;
