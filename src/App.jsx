@@ -3,6 +3,7 @@
 // import viteLogo from '/vite.svg'
 import HeroSection from './components/HeroSection'
 import AboutUsSection from './components/AboutUsSection'
+import EditorsPickSection from './components/EditorsPickSection'
 // import './App.css'
 
 function App() {
@@ -10,9 +11,10 @@ function App() {
     <>
       <div className = "style = height:900px">
       <HeroSection />
-      </div>
+        <AboutUsSection/>   
+        <EditorsPickSection/>
+      </div>    
       
-      <AboutUsSection/>
     </>
   )
 }

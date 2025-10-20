@@ -5,7 +5,7 @@ import aboutImage from '../assets/images/about-us-image.png'
 const AboutUsSection = () => {
     return(
         <>
-        <section className="absolute h-screen w-full flex bg-cover bg-center">
+        <section className="relative h-screen w-full flex bg-cover bg-center">
       <div className=" w-screen h-96 md:h-full ">
         <img
           src={aboutImage}
@@ -14,7 +14,7 @@ const AboutUsSection = () => {
         />
       </div>
 
-      <div className="md:w-1/2 w-full h-full bg-[#717b61]/75 flex items-center justify-center text-center p-8 md:p-16 absolute right-0">
+      <div className="md:w-1/2 w-full h-full bg-[#717b61]/75 flex items-center justify-center text-center p-8 md:p-16 absolute right-0 top-0">
         <div className="max-w-xl">
           <h3 className="uppercase tracking-[2px] text-sm text-white mb-3">
             About Us
