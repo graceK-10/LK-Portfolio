@@ -29,7 +29,7 @@ const ChroniclesSection = () => {
       className="relative min-h-screen flex flex-col items-center justify-center text-white bg-cover bg-center"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
-      {/* Overlay */}
+
       <div className="absolute inset-0"></div>
 
       <div className="relative z-10 text-center px-6 max-w-5xl">
@@ -40,7 +40,6 @@ const ChroniclesSection = () => {
           A collection of shared wisdom, current affairs, and all things culture.
         </p>
 
-        {/* Article Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-center">
           {articles.map((article, index) => (
             <div
@@ -58,7 +57,6 @@ const ChroniclesSection = () => {
           ))}
         </div>
 
-        {/* Scroll Prompt */}
         <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
           <span>Scroll to see previous articles</span>
           <div className="mt-4 border border-[#ffd700] rounded-full p-1 animate-bounce">
