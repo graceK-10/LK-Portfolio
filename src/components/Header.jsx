@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { UserContext } from "../context/UserContext";
-import kumaLogo from "../assets/kuma_logo.jpeg";
+import kumaLogo from "../assets/images/kuma_logo.jpeg";
 
 const Header = () => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -48,7 +48,7 @@ const Header = () => {
                   ? "text-[#9b9324]"
                   : "text-gray-800 hover:text-[#9b9324]"
               }`}
-              to="/admin/kuma"
+              to="/"
             >
               Kuma
             </Link>

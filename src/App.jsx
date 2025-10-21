@@ -21,10 +21,7 @@ import { RequireAuth, RequireRole } from "./context/AuthGuards";
 function Home() {
   return (
     <>
-      <div className="min-h-[900px]">
         <HeroSection />
-      </div>
-
       <AboutUsSection />
       <EditorsPickSection />
       <ChroniclesSection />

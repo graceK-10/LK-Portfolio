@@ -1,21 +1,21 @@
 import React from 'react';
-import logo from '../assets/kuma_logo_nobg.png'
-import background from '../assets/Welcome_Page_Background_Image_vl3v36.png'
+import logo from '../assets/images/kuma_logo_remove_uuikcm.png'
+import background from '../assets/images/Welcome_Page_Background_Image_vl3v36.png'
 import { ArrowRight } from "lucide-react";
 
 const HeroSection = () => {
     return (
 <section
-  className="relative min-h-screen w-screen overflow-hidden flex items-center justify-center bg-no-repeat"
+  className="relative min-h-screen w-screen overflow-hidden flex items-center justify-center bg-cover bg-center bg-no-repeat m-0 p-0"
   style={{
     backgroundImage: `url(${background})`,
-    backgroundSize: "110% auto",      // add 10% bleed
+    backgroundSize: "110% auto",
     backgroundPosition: "center",
   }}
 >
 
       <div className="relative z-10 text-center w-11/12 md:w-2/3">
-        <div className="logo-container h-70 w-70 flex items-center justify-center absolute bottom-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+        <div className="logo-container h-70 w-70 flex items-center justify-center absolute bottom-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <img
             src={logo}
             alt="Kuma Logo"
@@ -23,7 +23,7 @@ const HeroSection = () => {
           />
         </div>
 
-        <h1 className="text-white font-[CMUSerifRoman] text-5xl md:text-8xl mb-4 mt-8">
+        <h1 className="text-white font-cmu text-5xl md:text-6xl font-semibold mb-4">
           Welcome to <span className="italic">Kuma Living</span>
         </h1>
 

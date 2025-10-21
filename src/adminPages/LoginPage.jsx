@@ -4,7 +4,7 @@ import { UserContext } from "../context/UserContext";
 import { api } from "../lib/api";
 
 // Local placeholder image
-import placeholderBg from "../assets/background.png";
+import placeholderBg from "../assets/images/background.png";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
