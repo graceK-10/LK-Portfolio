@@ -21,3 +21,15 @@
 body {
   font-family: "CMUSerifRoman", serif;
 }
+
+.quill-editor {
+  min-height: 300px;
+}
+
+.quill-editor .ql-editor {
+  padding: 1rem;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  font-family: 'Inter', sans-serif;
+  color: #1a1a1a;
+}

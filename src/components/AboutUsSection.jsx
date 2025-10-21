@@ -1,6 +1,6 @@
 import React from 'react'
 import { ArrowRight } from "lucide-react";
-import aboutImage from '../assets/images/about-us-image.png'
+import aboutImage from '../assets/about-us-image.png'
 
 const AboutUsSection = () => {
     return(

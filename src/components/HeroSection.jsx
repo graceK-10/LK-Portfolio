@@ -1,6 +1,6 @@
 import React from 'react';
-import logo from '../assets/images/kuma_logo_remove_uuikcm.png'
-import background from '../assets/images/Welcome_Page_Background_Image_vl3v36.png'
+import logo from '../assets/kuma_logo_nobg.png'
+import background from '../assets/Welcome_Page_Background_Image_vl3v36.png'
 import { ArrowRight } from "lucide-react";
 
 const HeroSection = () => {
