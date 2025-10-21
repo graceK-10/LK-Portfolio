@@ -1,20 +1,51 @@
-import React from 'react'
+import React, { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import aboutImage from '../assets/about-us-image.png'
+import aboutImage1 from "../assets/images/about-us-image.png";
+import aboutImage2 from "../assets/images/about-us-image-2.png";
+import aboutImage3 from "../assets/images/about-us-image-3.png";
+import aboutImage4 from "../assets/images/about-us-image-4.png";
+import aboutImage5 from "../assets/images/about-us-image-5.png";
+import aboutImage6 from "../assets/images/about-us-image-6.png";
 
 const AboutUsSection = () => {
-    return(
-        <>
-        <section className="absolute h-screen w-full flex bg-cover bg-center">
-      <div className=" w-screen h-96 md:h-full ">
-        <img
-          src={aboutImage}
-          alt="Stretching woman"
-          className="w-full h-full object-cover"
-        />
+  const bgImages = [
+    aboutImage1,
+    aboutImage2,
+    aboutImage3,
+    aboutImage4,
+    aboutImage5,
+    aboutImage6,
+  ];
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % bgImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [bgImages.length]);
+
+  return (
+    <section id="about" className="relative h-screen w-full overflow-hidden">
+      <div
+        className="flex transition-transform duration-1000 ease-in-out h-full"
+        style={{
+          transform: `translateX(-${current * 100}%)`,
+          width: `${bgImages.length * 20}%`,
+        }}
+      >
+        {bgImages.map((img, i) => (
+          <div key={i} className="w-full shrink-0 h-full">
+            <img
+              src={img}
+              alt={`About slide ${i + 1}`}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        ))}
       </div>
 
-      <div className="md:w-1/2 w-full h-full bg-[#717b61]/75 flex items-center justify-center text-center p-8 md:p-16 absolute right-0">
+      <div className="md:w-1/2 w-full h-full bg-[#717b61]/75 flex items-center justify-center text-center p-8 md:p-16 absolute right-0 top-0">
         <div className="max-w-xl">
           <h3 className="uppercase tracking-[2px] text-sm text-white mb-3">
             About Us
@@ -30,7 +61,7 @@ const AboutUsSection = () => {
             <span className="italic">Kuma Living</span> is a content-first
             extension of <span className="italic">Kuma Real Health</span>,
             born from our belief that real, clean wellness starts with real,
-            honest conversations. We believe in beauty that’s refreshingly
+            honest conversations. We believe in beauty that&apos;s refreshingly
             real, served up with honest words and a healthy dose of wit.
             <br />
             <br />
@@ -39,9 +70,9 @@ const AboutUsSection = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="group inline-flex items-center justify-center gap-2 border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
+            <a  href="#editor"  className="group inline-flex items-center justify-center gap-2 border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
               Explore Content
-            </button>
+            </a>
 
             <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
               Shop
@@ -57,8 +88,7 @@ const AboutUsSection = () => {
         </div>
       </div>
     </section>
-        </>
-    )
-}
+  );
+};
 
 export default AboutUsSection;

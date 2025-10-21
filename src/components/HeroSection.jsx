@@ -32,10 +32,10 @@ const HeroSection = () => {
           the challenges of modern life on a natural path to well-being.
         </p>
 
-        <button className="group inline-flex items-center gap-2 border border-white text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-white hover:text-black transition">
+        <a href="#about" className="group inline-flex items-center gap-2 border border-white text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-white hover:text-black transition">
           Explore
           <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
+        </a>
       </div>
     </section>
     )
