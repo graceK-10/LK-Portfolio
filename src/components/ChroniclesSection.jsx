@@ -1,5 +1,6 @@
-import React from "react";
-import { ChevronDown } from "lucide-react";
+import React from "react"
+import {Link } from 'react-router-dom'
+import { ChevronDown } from "lucide-react"
 import backgroundImage from '../assets/images/Page_4_and_5_Background.png'
 import wellnessImage from '../assets/images/wellness-1.png'
 import energyDrinkImage from '../assets/images/energy_drink.png'
@@ -46,6 +47,7 @@ const ChroniclesSection = () => {
               key={index}
               className="bg-white/70 backdrop-blur-lg rounded-2xl p-6 hover:bg-white/30 transition text-black text-center"
             >
+            <Link to="/article-viewed">
               <p className="font-light text-[#343434] mb-3">{article.category}</p>
               <img
                 src={article.images}
@@ -53,6 +55,7 @@ const ChroniclesSection = () => {
                 className="w-full h-64 object-cover brightness-90 group-hover:brightness-75 transition duration-300 rounded-2xl"
               />
               <h3 className="font-semibold text-black">{article.title}</h3>
+              </Link>
             </div>
           ))}
         </div>

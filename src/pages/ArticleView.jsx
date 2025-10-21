@@ -1,14 +1,17 @@
-import React, { useEffect } from "react";
-import { Menu } from "lucide-react";
-import mainArticle from "../assets/images/main-article.png";
-import backgroundImage from "../assets/images/Kuma_Article_Look_and_Feel_leraef.png";
-import article1 from "../assets/images/article-1.png";
-import article2 from "../assets/images/article-2.png";
-import Footer from "../components/Footer";
+import React, { useEffect } from "react"
+import {Link } from 'react-router-dom'
+import { Menu } from "lucide-react"
+import mainArticle from "../assets/images/main-article.png"
+import backgroundImage from "../assets/images/Kuma_Article_Look_and_Feel_leraef.png"
+import article1 from "../assets/images/article-1.png"
+import article2 from "../assets/images/article-2.png"
+import Footer from "../components/Footer"
 import userImage from '../assets/images/Noxy_Image.png'
 
 const ArticleView = () => {
   useEffect(() => {
+    // Scroll to top when component mounts
+    window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -26,7 +29,7 @@ const ArticleView = () => {
           </button>
 
           <ul className="hidden group-hover:block bg-white rounded-lg shadow-lg mt-2 right-0 w-48 z-50">
-            <li className="px-4 py-2 hover:bg-[#e6efe8] cursor-pointer">Home</li>
+            <li className="px-4 py-2 hover:bg-[#e6efe8] cursor-pointer"><Link to='/'>Home</Link></li>
             <li className="px-4 py-2 hover:bg-[#e6efe8] cursor-pointer">Shop</li>
             <li className="px-4 py-2 hover:bg-[#e6efe8] cursor-pointer">Cannabiz Africa</li>
             <li className="px-4 py-2 hover:bg-[#e6efe8] cursor-pointer">Sign Up</li>

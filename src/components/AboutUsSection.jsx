@@ -69,13 +69,19 @@ const AboutUsSection = () => {
             Shop? Well, we had to put all this realness somewhere.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="grid grid-cols-2 gap-4 justify-center">
             <a  href="#editor"  className="group inline-flex items-center justify-center gap-2 border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
               Explore Content
             </a>
-
             <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
               Shop
+            </button>
+
+            <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
+              Medical
+            </button>
+            <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
+              Hoedspruit
             </button>
           </div>
 
