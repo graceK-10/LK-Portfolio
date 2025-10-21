@@ -1,28 +1,19 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-import HeroSection from './components/HeroSection'
-import AboutUsSection from './components/AboutUsSection'
-import EditorsPickSection from './components/EditorsPickSection'
-import ChroniclesSection from './components/ChroniclesSection'
-import LatestNewsSection from './components/LatestNewsSection'
-import VoicesSection from './components/VoicesSection'
-// import './App.css'
+import React from "react"
+import { BrowserRouter as Router,Routes,Route } from "react-router-dom"
+import HomePage from "./pages/HomePage"
+import ArticleView from "./pages/ArticleView"
 
 function App() {
   return (
-    <>
-      <div className = "style = height:900px">
-      <HeroSection />
-        <AboutUsSection/>   
-        <EditorsPickSection/>
-        <ChroniclesSection/>
-        <LatestNewsSection/>
-        <VoicesSection/>
-      </div>    
-      
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage/>}/>
+        <Route path="/article-viewed" element={<ArticleView/>} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App
+
+      

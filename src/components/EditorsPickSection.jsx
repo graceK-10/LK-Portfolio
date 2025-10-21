@@ -40,7 +40,7 @@ const AboutUsSection = () => {
               />
 
               <div>
-                <h4 className="font-semibold text-[#ada756] mb-2 text-2xl">
+                <h4 className="font-semibold text-[#D4AF37] mb-2 text-2xl">
                   KUMA PAIN BALM
                 </h4>
                 <p className="text-md text-gray-600 mb-4">
