@@ -1,4 +1,5 @@
 import React from "react";
+import {Link } from 'react-router-dom'
 import { ChevronDown } from "lucide-react";
 import backgroundImage from '../assets/images/Page_4_and_5_Background.png'
 import wellnessImage from '../assets/images/wellness-1.png'
@@ -8,17 +9,14 @@ import egoDeathImage from '../assets/images/ego-death.png'
 const ChroniclesSection = () => {
   const articles = [
     {
-      category: "People are Talking About",
       title: "The Benefits of Psychedelic therapy",
       images: wellnessImage
     },
     {
-      category: "The Living Library",
       title: "What happens to your body when you have an energy drink",
       images: energyDrinkImage
     },
     {
-      category: "Altered State",
       title: "The Science Behind Ego Death",
       images: egoDeathImage
     },
@@ -48,15 +46,17 @@ const ChroniclesSection = () => {
                 alt={article.title}
                 className="w-full h-64 object-cover brightness-90 group-hover:brightness-75 transition duration-300 rounded-2xl"
               />
-              <h3 className="font-semibold text-gray-800">{article.title}</h3>
+              <h3 className="font-semibold text-white">{article.title}</h3>
             </div>
           ))}
         </div>
 
         <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
+        <Link to='/articles'>
           <button className="bg-[#343434] px-8 py-2 text-[#e6e55c] hover:bg-[#3b3b3b]">
             VIEW ALL GENERAL ARTICLES
           </button>
+          </Link>
         </div>
       </div>
     </section>

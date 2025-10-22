@@ -10,7 +10,6 @@ import userImage from '../assets/images/Noxy_Image.png'
 
 const ArticleView = () => {
   useEffect(() => {
-    // Scroll to top when component mounts
     window.scrollTo(0, 0);
   }, []);
 
