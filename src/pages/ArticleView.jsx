@@ -38,28 +38,43 @@ const ArticleView = () => {
       </nav>
 
       <div className="flex flex-col-reverse md:flex-row flex-grow m-8">
-        <aside className="md:w-1/4 w-full bg-[#ffff]/70 p-6 rounded-xl md:rounded-none md:rounded-xl text-center items-center px-4">
-          <h3 className="text-[#a59f0e] text-lg font-semibold mb-3 mt-9">Related Articles</h3>
-          <div className="space-y-4 w-[70%] ">
-            <div className="bg-[#717b61] rounded-[2rem] shadow p-3">
-              <img src={article1} alt="related-1" className="rounded-[2rem] mb-2" />
-              <p className="text-sm font-medium text-white">
-                THC-Infused Beverage Drinkers Are Consuming Less Alcohol
-              </p>
+        <aside className="md:w-1/4 w-full bg-[#ffff]/70 p-6 rounded-xl md:rounded-none md:rounded-xl text-center flex flex-col items-center">
+            <h3 className="text-[#a59f0e] text-lg font-semibold mb-3 mt-9">
+                Related Articles
+            </h3>
+            <div className="space-y-4 w-[80%] flex flex-col items-center">
+                <div className="bg-[#717b61] rounded-[2rem] shadow p-3 w-full">
+                <img
+                    src={article1}
+                    alt="related-1"
+                    className="rounded-[2rem] mb-2 w-full object-cover"
+                />
+                <p className="text-sm font-medium text-white text-center">
+                    THC-Infused Beverage Drinkers Are Consuming Less Alcohol
+                </p>
+                </div>
             </div>
-          </div>
 
-          <h3 className="text-[#a59f0e] text-lg font-semibold mt-6 mb-3">
-            Related Products
-          </h3>
-          <div className="space-y-2 w-[70%]">
-            <div className="bg-[#717b61] rounded-[2rem] shadow p-3">
-              <img src={article2} alt="product-1" className="rounded-[2rem] mb-2" />
-              <p className="text-sm font-medium text-white">Become a Member</p>
-              <p className="text-sm font-medium text-white">Kuma Private Cannabis Club</p>
+            <h3 className="text-[#a59f0e] text-lg font-semibold mt-6 mb-3">
+                Related Products
+            </h3>
+            <div className="space-y-2 w-[80%] flex flex-col items-center">
+                <div className="bg-[#717b61] rounded-[2rem] shadow p-3 w-full">
+                <img
+                    src={article2}
+                    alt="product-1"
+                    className="rounded-[2rem] mb-2 w-full object-cover"
+                />
+                <p className="text-sm font-medium text-white text-center">
+                    Become a Member
+                </p>
+                <p className="text-sm font-medium text-white text-center">
+                    Kuma Private Cannabis Club
+                </p>
+                </div>
             </div>
-          </div>
         </aside>
+
 
         <main className="flex-1 p-8 bg-white/70 rounded-3xl ml-4">
           <article className="max-w-3xl mx-auto">
