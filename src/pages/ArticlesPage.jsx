@@ -9,7 +9,6 @@ import article3 from '../assets/images/article-3.png'
 import article4 from '../assets/images/article-4.png'
 import article5 from '../assets/images/article-5.png'
 
-// 📰 Sample article data
 const articlesData = [
   {
     id: 1,
