@@ -34,7 +34,7 @@ const ChroniclesSection = () => {
       <div className="absolute inset-0"></div>
 
       <div className="relative z-10 text-center px-6 max-w-5xl">
-        <h2 className="text-3xl md:text-5xl font-light mb-4 text-[#ffd700]">
+        <h2 className="text-3xl md:text-5xl font-light mb-4 text-[#e6e55c]">
           The <span className="italic">Kuma</span> Chronicles
         </h2>
         <p className="uppercase tracking-wide text-sm md:text-base font-semibold mb-12">
@@ -62,8 +62,8 @@ const ChroniclesSection = () => {
 
         <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
           <span>Scroll to see previous articles</span>
-          <div className="mt-4 border border-[#ffd700] rounded-full p-1 animate-bounce">
-            <ChevronDown className="text-[#ffd700]" size={24} />
+          <div className="mt-4 border border-[#e6e55c] rounded-full p-1 animate-bounce">
+            <ChevronDown className="text-[#e6e55c]" size={24} />
           </div>
         </div>
       </div>

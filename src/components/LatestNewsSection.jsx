@@ -32,7 +32,7 @@ const ChroniclesSection = () => {
       <div className="absolute inset-0"></div>
 
       <div className="relative z-10 text-center px-6 max-w-5xl">
-        <h2 className="text-3xl md:text-5xl font-light mb-4 text-[#ffd700]">
+        <h2 className="text-3xl md:text-5xl font-light mb-4 text-[#e6e55c]">
           The <span className="italic">Latest</span> News
         </h2>
 
@@ -54,7 +54,7 @@ const ChroniclesSection = () => {
         </div>
 
         <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
-          <button className="bg-[#343434] px-8 py-2 text-[#ffd700] hover:bg-[#3b3b3b]">
+          <button className="bg-[#343434] px-8 py-2 text-[#e6e55c] hover:bg-[#3b3b3b]">
             VIEW ALL GENERAL ARTICLES
           </button>
         </div>

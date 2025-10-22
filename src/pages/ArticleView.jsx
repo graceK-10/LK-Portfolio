@@ -99,15 +99,21 @@ const ArticleView = () => {
 
             <section className="space-y-6 leading-relaxed text-gray-700">
               <p>
-                A couple of years ago, after a heated debate with my partner, something dawned on me...
+              A couple of years ago, after a ‘heated debate’ with my partner, something dawned on me. 
+I turned to him and said, “Have you noticed that we resolve conflicts better after a joint?” 
+He smiled and nodded. I started asking myself, 'Why is that?' I could’ve just googled it, but I chose to speak to a close friend who happens to be the co-founder of a learning institution that focuses primarily on cannabis education. After a hearty chuckle, he enthusiastically said, “Well, that’s because your ego is suppressed when you’re in a psychoactive state.” He then went on to say, “Wait until you experience an ego death.”
               </p>
               <p>
-                An "ego death" is a term that originated from the work of psychologist
-                P.D. Stanwood...
+              An 'ego death' is a term that originated from the work of psychologist and author P.G. Stanwood. He used this term to describe a psychological state of a person where their sense of self-identity completely dissolves. The term was made popular by Timothy Leary, a Harvard psychologist who wrote about and advocated for psychedelics in the 60s. I started learning and reading about the Ego in grade eleven after being introduced to Eckhart Tolle on The Oprah Show. He had just launched his new book, A New Earth, and if you are a fan of Oprah, you’ll remember that A New Earth was selected that year for Oprah’s Book Club.
               </p>
               <p>
-                He described the ego as the mind-made self — a false identity
-                constructed from thoughts, emotions, and personal history...
+              He described the ego as the mind-made self, a false identity constructed from thoughts, emotions, and personal
+history that keeps us from living in the present moment. He explained that it is a collection of mental and
+emotional patterns, such as a need to be right or a constant stream of inner monologue, that creates a sense of
+separation and leads to suffering. 
+
+We live with this mind-made self every day, and it causes a lot of unnecessary havoc in our lives, especially where
+our friendships, family relationships, and romantic relationships are concerned
               </p>
             </section>
 
@@ -171,7 +177,7 @@ const ArticleView = () => {
                 ></textarea>
                 <button
                   type="submit"
-                  className="bg-[#8ba88f] hover:bg-[#7b977f] text-white px-4 py-2 rounded-lg"
+                  className="border border-[#a59f0e] hover:bg-[#7b977f] text-[#a59f0e] px-4 py-2 rounded-lg"
                 >
                   Post Comment
                 </button>
