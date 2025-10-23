@@ -114,7 +114,7 @@ const ArticlesPage = () => {
 
       <nav className="py-4 px-6 flex justify-between items-center relative">
         <div className="group">
-          <button className="text-[#fff] hover:text-[#7b977f]">
+          <button className="text-white hover:text-[#7b977f]">
             <Menu className="w-7 h-7" />
           </button>
 
@@ -128,7 +128,7 @@ const ArticlesPage = () => {
       </nav>
 
       <div className="relative text-center mb-10">
-           <h1 className="text-5xl font-serif text-[#fff] mb-2">
+           <h1 className="text-5xl font-serif text-white mb-2">
              Articles & Features
            </h1>
            <p className="text-[#e6e55c]">
