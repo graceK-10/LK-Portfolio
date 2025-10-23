@@ -34,7 +34,7 @@ const ChroniclesSection = () => {
       <div className="absolute inset-0"></div>
 
       <div className="relative z-10 text-center px-6 max-w-5xl">
-        <h2 className="text-3xl md:text-5xl font-light mb-4 text-[#e6e55c]">
+        <h2 className="font-cmu text-3xl md:text-5xl font-light mb-4 text-[#e6e55c]">
           The <span className="italic">Kuma</span> Chronicles
         </h2>
         <p className="uppercase tracking-wide text-sm md:text-base font-semibold mb-12">

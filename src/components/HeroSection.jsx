@@ -10,7 +10,7 @@ const HeroSection = () => {
         backgroundImage: `url(${background})`, height: 900,
       }}
     >
-    <div className="absolute inset-0 bg-white/20" />
+    <div className="absolute inset-0 bg-white/10" />
       <div className="relative z-10 text-center w-11/12 md:w-2/3 ">
         <div className="logo-container h-70 w-70 flex items-center justify-center absolute bottom-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <img
