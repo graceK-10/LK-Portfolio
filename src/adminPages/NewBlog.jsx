@@ -13,15 +13,15 @@ import { UserContext } from "../context/UserContext"; // or "../context/ContextP
 
 const KUMA_TAGS = [
   // tailor to your Kuma content taxonomy
-  "male health",
-  "female health",
-  "brett column",
-  "cannabis culture",
-  "skincare",
-  "wellness",
-  "research",
-  "news",
-  "breaking",
+  "Noxy's Note",
+  "PTA",
+  "Living Library",
+  "Altered State",
+  "General Article",
+  "Noxy Editor",
+  "Brett Editor",
+  "Johann Male Power",
+  "Mirishin Female Power",
 ];
 
 const kuma = {
@@ -157,36 +157,22 @@ export default function BlogNew() {
     }
   }
 
-  return (
-    <section
-      className="min-h-screen w-full mt-10"
-      style={{ background: kuma.bg, color: kuma.text }}
-    >
-      {/* Header / hero */}
-      <div className="w-full px-6 md:px-10 py-2 md:py-5 border-b" style={{ borderColor: kuma.border }}>
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-3xl md:text-2xl font-[CMUSerifRoman]">
-            <span style={{ color: kuma.text }}>Create a </span>
-            <span className="italic" style={{ color: kuma.gold }}>
-              Kuma
-            </span>{" "}
-            <span style={{ color: kuma.text }}>Article</span>
-          </h1>
-      
-        </div>
-      </div>
-
-      {/* Form card */}
-      <div className="w-full px-6 md:px-10">
-        <div
-          className="max-w-6xl mx-auto rounded-2xl shadow-2xl"
-          style={{ background: kuma.card, border: `1px solid ${kuma.border}` }}
-        >
-          <form onSubmit={handleSubmit} className="p-6 md:p-10">
-            {/* Logged in banner */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs md:text-sm" style={{ color: kuma.textMuted }}>
-                Logged in as{" "}
+return (
+  <section
+    className="min-h-screen w-full mt-10 rounded-2xl"
+    style={{ color: kuma.text }}
+  >
+    {/* Almost full width */}
+    <div className="mx-auto max-w-full px-4 md:px-0">
+      <div
+        className="w-full rounded-2xl shadow-2xl"
+        style={{ background: kuma.card, border: `1px solid ${kuma.border}` }}
+      >
+        <form onSubmit={handleSubmit} className="p-6 md:p-10">
+          {/* Logged in banner */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs md:text-sm" style={{ color: kuma.textMuted }}>
+              Logged in as{" "}
                 <strong style={{ color: kuma.text }}>
                   {authenticated?.username ||
                     authenticated?.name ||

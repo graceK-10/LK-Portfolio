@@ -35,7 +35,7 @@ const AboutUsSection = () => {
         }}
       >
         {bgImages.map((img, i) => (
-          <div key={i} className="w-full shrink-0 h-full">
+          <div key={i} className="w-full flex-shrink-0 h-full">
             <img
               src={img}
               alt={`About slide ${i + 1}`}
@@ -61,7 +61,7 @@ const AboutUsSection = () => {
             <span className="italic">Kuma Living</span> is a content-first
             extension of <span className="italic">Kuma Real Health</span>,
             born from our belief that real, clean wellness starts with real,
-            honest conversations. We believe in beauty that&apos;s refreshingly
+            honest conversations. We believe in beauty that’s refreshingly
             real, served up with honest words and a healthy dose of wit.
             <br />
             <br />
@@ -69,13 +69,19 @@ const AboutUsSection = () => {
             Shop? Well, we had to put all this realness somewhere.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="grid grid-cols-2 gap-4 justify-center">
             <a  href="#editor"  className="group inline-flex items-center justify-center gap-2 border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
               Explore Content
             </a>
-
             <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
               Shop
+            </button>
+
+            <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
+              Medical
+            </button>
+            <button className="border border-[#e6e55c] text-white px-8 py-3 text-sm uppercase tracking-wider hover:bg-[#ada756] hover:text-white transition">
+              Hoedspruit
             </button>
           </div>
 

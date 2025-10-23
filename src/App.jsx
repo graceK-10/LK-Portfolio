@@ -1,60 +1,53 @@
 // App.jsx
 import { Routes, Route } from "react-router-dom";
 
-// Public sections (home page)
-import HeroSection from "./components/HeroSection";
-import AboutUsSection from "./components/AboutUsSection";
-import EditorsPickSection from "./components/EditorsPickSection";
-import ChroniclesSection from "./components/ChroniclesSection";
-import LatestNewsSection from "./components/LatestNewsSection";
-import VoicesSection from "./components/VoicesSection";
+// Public pages
+import HomePage from "./pages/HomePage";
+import ArticleView from "./pages/ArticleView";
 
 // Admin pages
 import LoginPage from "./adminPages/LoginPage";
 import Unauthorized from "./adminPages/Unauthorized";
 import AdminPage from "./adminPages/AdminPage";
 import BlogNew from "./adminPages/NewBlog";
+import ContentManagement from "./adminPages/ContentManagement";
 
 // Auth guards
 import { RequireAuth, RequireRole } from "./context/AuthGuards";
 
-function Home() {
-  return (
-    <>
-        <HeroSection />
-      <AboutUsSection />
-      <EditorsPickSection />
-      <ChroniclesSection />
-      <LatestNewsSection />
-      <VoicesSection />
-    </>
-  );
-}
-
-export default function App() {
+function App() {
   return (
     <Routes>
       {/* Public */}
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/unauthorized" element={<Unauthorized />} />
 
-      {/* Protected */}
+      {/* Article pages — support slug AND ObjectId */}
+      <Route path="/articles/:slug" element={<ArticleView />} />
+      <Route path="/articles/id/:articleId" element={<ArticleView />} />
+
+      {/* Example legacy route you had; keep only if you really need it */}
+      {/* <Route path="/article-viewed" element={<ArticleView />} /> */}
+
+      {/* Protected admin area */}
       <Route element={<RequireAuth />}>
         <Route element={<RequireRole allowed={["admin"]} />}>
-          {/* Admin container with nested pages */}
           <Route path="/admin" element={<AdminPage />}>
-            {/* <Route index element={<AdminDashboard />} /> */}
+            {/* Nested admin routes */}
             <Route path="new-blog" element={<BlogNew />} />
+            <Route path="content" element={<ContentManagement />} />
           </Route>
-
-          {/* Optional standalone route to the editor */}
-          <Route path="/new-blog" element={<BlogNew />} />
+          {/* REMOVE the duplicate standalone new-blog route */}
+          {/* <Route path="/new-blog" element={<BlogNew />} /> */}
         </Route>
       </Route>
 
-      {/* 404 (optional) */}
-      {/* <Route path="*" element={<NotFound />} /> */}
+      {/* Optional: 404
+      <Route path="*" element={<div style={{ padding: 24 }}>Not Found</div>} />
+      */}
     </Routes>
   );
 }
+
+export default App;

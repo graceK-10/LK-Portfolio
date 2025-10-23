@@ -1,9 +1,12 @@
 @import "tailwindcss";
 @import url("https://fontlibrary.org//face/cmu-serif");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap");
 
 /* --- Tailwind theme --- */
 @theme {
   --font-cmu: "CMUSerifRoman", serif;
+    --font-cmu: "Merriweather", serif;
+  --font-sansAlt: "Open Sans", sans-serif;
 }
 
 /* --- Base reset + global setup --- */
@@ -22,6 +25,19 @@
 /* --- Optional: fallback font-family --- */
 body {
   font-family: "CMUSerifRoman", serif;
+}
+
+@keyframes scroll-up {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-scroll-up {
+  animation: scroll-up 10s linear infinite;
 }
 
 .quill-editor {

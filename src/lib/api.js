@@ -1,16 +1,15 @@
 // src/lib/api.js
 import axios from "axios";
 
-// 🔹 Simple local-only base URL
-const API_BASE = "http://localhost:5001/api";
-
-
-
 // Create Axios instances
-const base = import.meta.env.VITE_API_BASE || "/api";
+const base =
+  import.meta.env.VITE_API_BASE || 
+  (window.location.hostname === 'localhost'
+        ? 'http://localhost:5001/api'
+        : '/api');
 
 // Optional: log for clarity during dev
-console.log("🧩 Using local API base =", API_BASE);
+console.log("🧩 Using local API base =", base);
 
 export const api = axios.create({
   baseURL: base,
@@ -23,7 +22,7 @@ if (import.meta.env.DEV) {
 
 // If you ever need to hit non-API routes (like file uploads)
 export const apiRoot = axios.create({
-  baseURL: API_BASE.replace(/\/api$/, ""),
+  baseURL: base.replace(/\/api$/, ""),
   withCredentials: true,
 });
 

@@ -41,7 +41,7 @@ const VoicesSection = () => {
     ];
   
     return (
-      <section className="bg-[#62694c] text-[#d4c87c] py-16 px-6">
+      <section className="bg-[#717b61] text-[#ada756] py-16 px-6">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-light mb-12">
             the voices of kuma
@@ -53,7 +53,7 @@ const VoicesSection = () => {
                 key={voice.name}
                 className="flex flex-col items-center rounded-t-[8rem] overflow-hidden text-white"
               >
-              <div className='bg-[#1b331a] flex justify-center w-full'>
+              <div className='bg-[#1f3915] flex justify-center w-full'>
                 <div className="w-[80%] aspect-[3/4] overflow-hidden rounded-t-[8rem] flex justify-center items-center bg-[#223d20] mt-8 object-center">
                   <img
                     src={voice.image}
@@ -62,7 +62,7 @@ const VoicesSection = () => {
                   />
                   </div>
                 </div>
-                <div className="flex flex-col justify-between flex-grow p-6 text-center w-full bg-[#1b331a]">
+                <div className="flex flex-col justify-between flex-grow p-6 text-center w-full bg-[#1f3915]">
                   <div>
                     <h3 className="text-sm font-semibold mb-1">{voice.name}</h3>
                     <p className="text-lg font-light">{voice.role}</p>
@@ -70,7 +70,7 @@ const VoicesSection = () => {
                 </div>
                 <a
                     href={voice.buttonLink}
-                    className="mt-4 inline-block bg-[#2c2c2c] text-[#d4c87c] text-xs tracking-wider px-4 py-2 hover:bg-[#3b3b3b] transition w-full"
+                    className="mt-4 inline-block bg-[#343434] text-[#ada756] text-xs tracking-wider px-4 py-2 hover:bg-[#3b3b3b] transition w-full"
                   >
                     {voice.buttonText}
                   </a>
