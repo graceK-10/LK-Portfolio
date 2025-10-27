@@ -29,13 +29,32 @@ const normalize = (data) => {
   };
 };
 
+ // Random helpers
+ const shuffle = (arr) => {
+   const a = [...arr];
+   for (let i = a.length - 1; i > 0; i--) {
+     const j = Math.floor(Math.random() * (i + 1));
+     [a[i], a[j]] = [a[j], a[i]];
+   }
+   return a;
+ };
+
+ const SEEN_KEY = "kuma_suggestions_seen";
+ const readSeen = () => {
+   try { return new Set(JSON.parse(sessionStorage.getItem(SEEN_KEY) || "[]")); }
+   catch { return new Set(); }
+ };
+ const writeSeen = (set) => {
+   sessionStorage.setItem(SEEN_KEY, JSON.stringify([...set]));
+ };
+
+
 /* ------------------ Backend-powered comments ------------------ */
 function CommentBox({ articleId }) {
   const [comments, setComments] = useState([]);
   const [form, setForm] = useState({ name: "", email: "", text: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  // const [related, setRelated] = useState([]); 
 
   const loadComments = async () => {
     try {
@@ -135,7 +154,8 @@ const ArticleView = () => {
   const params = useParams();
   const slugOrId = params.slug ?? params.articleId ?? params.id ?? "";
   const [article, setArticle] = useState(null); // null = loading, undefined = not found
-  const [related, setRelated] = useState([]);
+  const [suggestions, setSuggestions] = useState([]);
+  const [allArticles, setAllArticles] = useState([]);
 
   // Scroll to top and load article
   useEffect(() => {
@@ -170,25 +190,6 @@ const ArticleView = () => {
 
         setArticle(normalized);
 
-     // Load related articles (if any)
-       const relIds = Array.isArray(normalized.relatedIds) ? normalized.relatedIds : [];
-       if (relIds.length) {
-         try {
-           const reqs = relIds.map((id) => api.get(`/kuma-articles/by-id/${id}`));
-const relResults = await Promise.allSettled(reqs);
-const relDocs = relResults
-  .filter((r) => r.status === "fulfilled" && r.value?.data)
-  .map((r) => normalize(r.value.data));
-setRelated(relDocs);
-
-         } catch (e) {
-           console.error("Failed to load related articles", e);
-           setRelated([]);
-         }
-       } else {
-         setRelated([]);
-       }
-
       } catch (err) {
         console.error("Error fetching article:", err);
         if (!cancelled) setArticle(undefined);
@@ -201,6 +202,54 @@ setRelated(relDocs);
       cancelled = true;
     };
   }, [slugOrId]);
+
+  useEffect(() => {
+  if (!article || !article._id || allArticles.length === 0) {
+    setSuggestions([]);
+    return;
+  }
+
+  // Exclude the current article
+  const pool = allArticles.filter(a => a._id && a._id !== article._id);
+
+  // Track what we've already shown this session (by _id)
+  let seen = readSeen(); // Set<string>
+  // Prefer unseen items first
+  const shuffled = shuffle(pool);
+  let picks = shuffled.filter(a => !seen.has(a._id)).slice(0, 1);
+
+  // Ensure at least 1 suggestion. If we've exhausted unseen items, reset and pick again.
+  if (picks.length === 0) {
+    seen = new Set();              // clear memory
+    writeSeen(seen);
+    picks = shuffled.slice(0, 1);  // allow repeats again after reset
+  }
+
+  setSuggestions(picks);
+
+  // Mark chosen ones as seen
+  const nextSeen = new Set(seen);
+  picks.forEach(a => nextSeen.add(a._id));
+  writeSeen(nextSeen);
+}, [article?._id, allArticles]);
+
+
+   // Load the full pool once (posted/published articles)
+useEffect(() => {
+  let cancel = false;
+  (async () => {
+    try {
+      const { data } = await api.get("/kuma-articles", {
+        params: { status: "posted", limit: 1000 },
+      });
+      if (!cancel) setAllArticles((data || []).map(normalize));
+    } catch (e) {
+      console.error("Failed to load article pool", e);
+    }
+  })();
+  return () => { cancel = true; };
+}, []);
+
 
   // Loading
   if (article === null) {
@@ -270,52 +319,54 @@ setRelated(relDocs);
 
       <div className="flex flex-col-reverse md:flex-row grow m-8">
         {/* Sidebar (colleague’s related blocks) */}
-        <aside className="md:w-1/4 w-full bg-[#ffff]/70 p-6 rounded-xl md:rounded-xl text-center flex flex-col items-center">
-          <h3 className="text-[#a59f0e] text-lg font-semibold mb-3 mt-9">
-            Related Articles
-          </h3>
- <div className="space-y-4 w-[80%] flex flex-col items-center">
-   {related.length ? (
-     related.map((r) => (
-       <Link key={r._id} to={`/articles/${r.slug}`} className="w-full">
-         <div className="bg-[#717b61] rounded-4xl shadow p-3 w-full">
-           <img
-             src={r.imageUrl || article1}
-             alt={r.title}
-             className="rounded-4xl mb-2 w-full object-cover"
-           />
-           <p className="text-sm font-medium text-white text-center line-clamp-2">
-             {r.title}
-           </p>
-         </div>
-       </Link>
-     ))
-   ) : (
-     <div className="text-xs text-white/80">No related articles yet.</div>
-   )}
- </div>
+<aside className="md:w-1/4 w-full bg-[#ffff]/70 p-6 rounded-xl md:rounded-xl text-center flex flex-col items-center">
+  <h3 className="text-[#a59f0e] text-lg font-semibold mb-3 mt-9">
+    Articles You Might Like
+  </h3>
 
-          <h3 className="text-[#a59f0e] text-lg font-semibold mt-6 mb-3">
-            Related Products
-          </h3>
-          <div className="space-y-2 w-[80%] flex flex-col items-center">
-            <Link to="/membership" className="w-full">
-              <div className="bg-[#717b61] rounded-4xl shadow p-3 w-full">
-                <img
-                  src={article2}
-                  alt="product-1"
-                  className="rounded-4xl mb-2 w-full object-cover"
-                />
-                <p className="text-sm font-medium text-white text-center">
-                  Become a Member
-                </p>
-                <p className="text-sm font-medium text-white text-center">
-                  Kuma Private Cannabis Club
-                </p>
-              </div>
-            </Link>
+  <div className="space-y-4 w-[80%] flex flex-col items-center">
+    {suggestions.length ? (
+      suggestions.map((r) => (
+        <Link key={r._id} to={`/articles/${r.slug || r._id}`} className="w-full">
+          <div className="bg-[#717b61] rounded-4xl shadow p-3 w-full">
+            <img
+              src={r.imageUrl || article1}
+              alt={r.title}
+              className="rounded-4xl mb-2 w-full object-cover"
+            />
+            <p className="text-sm font-medium text-white text-center line-clamp-2">
+              {r.title}
+            </p>
           </div>
-        </aside>
+        </Link>
+      ))
+    ) : (
+      <div className="text-xs text-white/80">No suggestions yet.</div>
+    )}
+  </div>
+
+  <h3 className="text-[#a59f0e] text-lg font-semibold mt-6 mb-3">
+    Related Products
+  </h3>
+  <div className="space-y-2 w-[80%] flex flex-col items-center">
+    <Link to="/membership" className="w-full">
+      <div className="bg-[#717b61] rounded-4xl shadow p-3 w-full">
+        <img
+          src={article2}
+          alt="product-1"
+          className="rounded-4xl mb-2 w-full object-cover"
+        />
+        <p className="text-sm font-medium text-white text-center">
+          Become a Member
+        </p>
+        <p className="text-sm font-medium text-white text-center">
+          Kuma Private Cannabis Club
+        </p>
+      </div>
+    </Link>
+  </div>
+</aside>
+
 
         {/* Main content (dynamic fetch + colleague’s look) */}
         <main className="flex-1 p-8 bg-white/70 rounded-3xl ml-4">

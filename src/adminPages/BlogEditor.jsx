@@ -18,7 +18,7 @@ const KUMA_TAGS = [
 ];
 
 const DISPLAY_CATEGORY_BY_TAG = {
-  "pta": "PTA",
+  pta: "PTA",
   "living-library": "Living Library",
   "altered-state": "Altered State",
   "noxy-editor": "Noxy Editor",
@@ -45,9 +45,7 @@ const normalizeTag = (t) => t.toLowerCase().trim().replace(/\s+/g, "-");
 
 // Try to map normalized tags back to their display labels from KUMA_TAGS:
 const toDisplayTags = (tags = []) => {
-  const map = new Map(
-    KUMA_TAGS.map((d) => [normalizeTag(d), d])
-  );
+  const map = new Map(KUMA_TAGS.map((d) => [normalizeTag(d), d]));
   return tags
     .map((t) => map.get(normalizeTag(t)) || t) // fallback to raw if unknown
     .filter(Boolean);
@@ -96,22 +94,19 @@ export default function BlogEditor() {
   const [subheading, setSubheading] = useState("");
   const [content, setContent] = useState("");
   const [selectedTags, setSelectedTags] = useState([]); // display labels
-  const [spotlightIndex, setSpotlightIndex] = useState(-1);
+  // const [spotlightIndex, setSpotlightIndex] = useState(-1);
 
   const [imageUrl, setImageUrl] = useState("");
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
 
   // Related articles
-  const [relatedIds, setRelatedIds] = useState([]);       // array of IDs
-  const [relatedDocs, setRelatedDocs] = useState([]);     // expanded docs for display
-  const [searchQ, setSearchQ] = useState("");
-  const [searchLoading, setSearchLoading] = useState(false);
-  const [searchResults, setSearchResults] = useState([]);
+  const [relatedIds, setRelatedIds] = useState([]); // array of IDs
 
   // Comments
   const [comments, setComments] = useState([]);
   const [commentsLoading, setCommentsLoading] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   // Preview revoke
   useEffect(() => {
@@ -131,7 +126,9 @@ export default function BlogEditor() {
       setLoading(true);
       setError("");
       try {
-        const { data } = await api.get(`/kuma-articles/slug/${encodeURIComponent(slug)}`);
+        const { data } = await api.get(
+          `/kuma-articles/slug/${encodeURIComponent(slug)}`
+        );
         if (cancelled) return;
         const a = normalizeArticle(data);
         setArticleId(a._id);
@@ -143,41 +140,20 @@ export default function BlogEditor() {
         setContent(a.content || "");
         setImageUrl(a.imageUrl || "");
         setSelectedTags(toDisplayTags(a.tags));
-        setSpotlightIndex(a.spotlightIndex);
+        // setSpotlightIndex(a.spotlightIndex);
         setRelatedIds(a.relatedIds || []);
       } catch (err) {
         console.error("Load article failed", err);
-        if (!cancelled) setError(err?.response?.data?.message || "Failed to load article.");
+        if (!cancelled)
+          setError(err?.response?.data?.message || "Failed to load article.");
       } finally {
         if (!cancelled) setLoading(false);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
-
-  // Expand relatedIds -> relatedDocs for display
-  useEffect(() => {
-    let cancelled = false;
-    if (!relatedIds.length) {
-      setRelatedDocs([]);
-      return;
-    }
-    (async () => {
-      try {
-        // fetch in parallel
-        const reqs = relatedIds.map((id) => api.get(`/kuma-articles/by-id/${id}`));
-        const res = await Promise.allSettled(reqs);
-        if (cancelled) return;
-        const docs = res
-          .filter((r) => r.status === "fulfilled" && r.value?.data)
-          .map((r) => normalizeArticle(r.value.data));
-        setRelatedDocs(docs);
-      } catch (e) {
-        console.error("Expand related failed", e);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [relatedIds]);
 
   // Load comments
   const loadComments = async () => {
@@ -192,39 +168,9 @@ export default function BlogEditor() {
       setCommentsLoading(false);
     }
   };
-  useEffect(() => { loadComments(); }, [articleId]);
-
-  // Debounced search
   useEffect(() => {
-    let cancelled = false;
-    if (!searchQ.trim()) {
-      setSearchResults([]);
-      return;
-    }
-    const t = setTimeout(async () => {
-      try {
-        setSearchLoading(true);
-        // use q param on list endpoint
-        const { data } = await api.get("/kuma-articles", { params: { q: searchQ, limit: 8 } });
-        if (cancelled) return;
-        const arr = Array.isArray(data) ? data : [];
-        // exclude self + already selected
-        const filtered = arr
-          .map(normalizeArticle)
-          .filter((d) => d._id !== articleId && !relatedIds.includes(d._id));
-        setSearchResults(filtered);
-      } catch (e) {
-        console.error("Search failed", e);
-        if (!cancelled) setSearchResults([]);
-      } finally {
-        if (!cancelled) setSearchLoading(false);
-      }
-    }, 300);
-    return () => {
-      clearTimeout(t);
-      cancelled = true;
-    };
-  }, [searchQ, articleId, relatedIds]);
+    loadComments();
+  }, [articleId]);
 
   // Can save?
   const canSave = useMemo(() => {
@@ -238,35 +184,6 @@ export default function BlogEditor() {
     setSelectedTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     );
-  };
-
-  const addRelated = (doc) => {
-    setRelatedIds((prev) => Array.from(new Set([...prev, doc._id])));
-    // remove from search results
-    setSearchResults((prev) => prev.filter((r) => r._id !== doc._id));
-    setSearchQ(""); // clear search
-  };
-
-  const removeRelated = (id) => {
-    setRelatedIds((prev) => prev.filter((x) => x !== id));
-  };
-
-  const moveRelatedUp = (idx) => {
-    setRelatedIds((prev) => {
-      if (idx <= 0) return prev;
-      const copy = [...prev];
-      [copy[idx - 1], copy[idx]] = [copy[idx], copy[idx - 1]];
-      return copy;
-    });
-  };
-
-  const moveRelatedDown = (idx) => {
-    setRelatedIds((prev) => {
-      if (idx >= prev.length - 1) return prev;
-      const copy = [...prev];
-      [copy[idx + 1], copy[idx]] = [copy[idx], copy[idx + 1]];
-      return copy;
-    });
   };
 
   const deleteComment = async (commentId) => {
@@ -298,7 +215,9 @@ export default function BlogEditor() {
       }
 
       if (!finalImageUrl || finalImageUrl.startsWith("blob:")) {
-        setError("Please upload an image or paste a valid permanent image URL.");
+        setError(
+          "Please upload an image or paste a valid permanent image URL."
+        );
         setSaving(false);
         return;
       }
@@ -321,15 +240,21 @@ export default function BlogEditor() {
         author: name,
         tags: normalizedTags,
         category,
-        spotlightIndex,
+        // spotlightIndex,
         relatedIds,
         // slug intentionally omitted (read-only); date omitted (read-only)
       };
 
-      await api.put(`/kuma-articles/${articleId}`, payload);
-
-      // After save, go back to content list or view page
-      navigate("/admin/content"); // adjust if you prefer staying on page
+      const res = await api.put(`/kuma-articles/${articleId}`, payload);
+      if (res?.status === 200) {
+        setShowPopup(true);
+        setTimeout(() => {
+          setShowPopup(false);
+          navigate("/admin/content");
+        }, 3000);
+      } else {
+        setError("Failed to save article.");
+      }
     } catch (err) {
       console.error("Save article failed", err);
       setError(err?.response?.data?.message || "Failed to save article.");
@@ -351,6 +276,13 @@ export default function BlogEditor() {
       className="min-h-screen w-full mt-10 rounded-2xl"
       style={{ color: kuma.text }}
     >
+           {showPopup && (
+        <div className="fixed inset-0 z-100 flex items-center justify-center">
+          <div className="rounded-xl bg-[#9b9324] text-white px-6 py-4 shadow-2xl text-center">
+            Article updated successfully! Redirecting…
+          </div>
+        </div>
+      )}
       <div className="mx-auto max-w-full px-4 md:px-0">
         <div
           className="w-full rounded-2xl shadow-2xl"
@@ -359,26 +291,31 @@ export default function BlogEditor() {
           <form onSubmit={handleSave} className="p-6 md:p-10">
             {/* Top bar */}
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs md:text-sm" style={{ color: kuma.textMuted }}>
-                Editing:{" "}
-                <strong style={{ color: kuma.text }}>{slugRO}</strong>{" "}
+              <p
+                className="text-xs md:text-sm"
+                style={{ color: kuma.textMuted }}
+              >
+                Editing: <strong style={{ color: kuma.text }}>{slugRO}</strong>{" "}
                 • Created:{" "}
                 <strong style={{ color: kuma.text }}>
-                  {dateRO
-                    ? new Date(dateRO).toLocaleString()
-                    : "Unknown date"}
+                  {dateRO ? new Date(dateRO).toLocaleString() : "Unknown date"}
                 </strong>
               </p>
-              <span className="text-xs md:text-sm" style={{ color: kuma.textMuted }}>
+              <span
+                className="text-xs md:text-sm"
+                style={{ color: kuma.textMuted }}
+              >
                 {`User: ${
-                  (authenticated?.username ||
-                    authenticated?.name ||
-                    authenticated?.email ||
-                    "Unknown")
+                  authenticated?.username ||
+                  authenticated?.name ||
+                  authenticated?.email ||
+                  "Unknown"
                 }`}
               </span>
               {error && (
-                <span className="text-red-500 text-sm font-semibold">{error}</span>
+                <span className="text-red-500 text-sm font-semibold">
+                  {error}
+                </span>
               )}
             </div>
 
@@ -437,21 +374,7 @@ export default function BlogEditor() {
                       border: `1px solid ${kuma.border}`,
                     }}
                   />
-                  <p className="mt-1 text-xs" style={{ color: kuma.textMuted }}>
-                    Use either upload or a permanent URL (not a <code>blob:</code> URL).
-                  </p>
-                </div>
 
-                {/* Image upload */}
-                <div>
-                  <label className="block mb-2 px-2 py-1 rounded">Upload cover image</label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setFile(e.target.files?.[0] || null)}
-                    className="w-full text-sm px-4 py-3 rounded-lg"
-                    style={{ color: kuma.text, backgroundColor: "#E5E7EB" }}
-                  />
                   {(previewUrl || imageUrl) && (
                     <div className="mt-3">
                       <img
@@ -491,12 +414,30 @@ export default function BlogEditor() {
                   </div>
                 </div>
 
-                {/* Spotlight */}
+                {/* Image upload */}
                 <div>
+                  <label className="block mb-2 px-2 py-1 rounded">
+                    Upload cover image
+                  </label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                    className="w-full text-sm px-4 py-3 rounded-lg"
+                    style={{ color: kuma.text, backgroundColor: "#E5E7EB" }}
+                  />
+                </div>
+
+
+
+                {/* Spotlight */}
+                {/* <div>
                   <label className="block mb-2">Spotlight placement</label>
                   <select
                     value={spotlightIndex}
-                    onChange={(e) => setSpotlightIndex(parseInt(e.target.value))}
+                    onChange={(e) =>
+                      setSpotlightIndex(parseInt(e.target.value))
+                    }
                     className="w-full px-4 py-2 rounded-lg outline-none"
                     style={{
                       background: "#E5E7EB",
@@ -508,7 +449,7 @@ export default function BlogEditor() {
                     <option value={0}>Hero Spotlight</option>
                     <option value={1}>Secondary Spotlight</option>
                   </select>
-                </div>
+                </div> */}
               </div>
 
               {/* RIGHT COLUMN (spans two) */}
@@ -571,109 +512,11 @@ export default function BlogEditor() {
                   />
                 </div>
 
-                {/* Related Articles Editor */}
-                <div className="rounded-xl p-4" style={{ background: "#F3F4F6" }}>
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-semibold">Related Articles</h3>
-                    <span className="text-xs" style={{ color: kuma.textMuted }}>
-                      Add, remove, and reorder
-                    </span>
-                  </div>
-
-                  {/* Search */}
-                  <div className="mb-3">
-                    <input
-                      type="text"
-                      value={searchQ}
-                      onChange={(e) => setSearchQ(e.target.value)}
-                      placeholder="Search articles by title…"
-                      className="w-full px-4 py-2 rounded-lg outline-none"
-                      style={{
-                        background: "#fff",
-                        color: kuma.text,
-                        border: `1px solid ${kuma.border}`,
-                      }}
-                    />
-                    {searchQ && (
-                      <div className="mt-2 rounded-lg border bg-white max-h-64 overflow-auto">
-                        {searchLoading ? (
-                          <div className="p-3 text-sm">Searching…</div>
-                        ) : searchResults.length ? (
-                          searchResults.map((r) => (
-                            <button
-                              key={r._id}
-                              type="button"
-                              onClick={() => addRelated(r)}
-                              className="w-full text-left px-3 py-2 hover:bg-gray-100"
-                            >
-                              <div className="font-medium">{r.title}</div>
-                              <div className="text-xs text-gray-500">
-                                /articles/{r.slug} • {deriveCategoryFromTags(r.tags)}
-                              </div>
-                            </button>
-                          ))
-                        ) : (
-                          <div className="p-3 text-sm text-gray-600">No matches.</div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Current related list */}
-                  <div className="space-y-2">
-                    {relatedDocs.length ? (
-                      relatedIds.map((id, idx) => {
-                        const doc = relatedDocs.find((d) => d._id === id);
-                        if (!doc) return null;
-                        return (
-                          <div
-                            key={id}
-                            className="flex items-center justify-between rounded-lg px-3 py-2 bg-white border"
-                          >
-                            <div className="min-w-0 mr-3">
-                              <div className="font-medium truncate">{doc.title}</div>
-                              <div className="text-xs text-gray-500 truncate">
-                                /articles/{doc.slug}
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => moveRelatedUp(idx)}
-                                className="px-2 py-1 border rounded disabled:opacity-40"
-                                disabled={idx === 0}
-                              >
-                                ↑
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => moveRelatedDown(idx)}
-                                className="px-2 py-1 border rounded disabled:opacity-40"
-                                disabled={idx === relatedIds.length - 1}
-                              >
-                                ↓
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => removeRelated(id)}
-                                className="px-2 py-1 border rounded text-red-600"
-                              >
-                                Remove
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })
-                    ) : (
-                      <div className="text-sm text-gray-600">
-                        No related articles yet. Search and add above.
-                      </div>
-                    )}
-                  </div>
-                </div>
-
                 {/* Comments Manager */}
-                <div className="rounded-xl p-4" style={{ background: "#F3F4F6" }}>
+                <div
+                  className="rounded-xl p-4"
+                  style={{ background: "#F3F4F6" }}
+                >
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-semibold">Comments</h3>
                     <button
@@ -702,7 +545,9 @@ export default function BlogEditor() {
                         <tbody>
                           {comments.map((c) => (
                             <tr key={c._id} className="border-b align-top">
-                              <td className="py-2 pr-3">{c.name || "Anonymous"}</td>
+                              <td className="py-2 pr-3">
+                                {c.name || "Anonymous"}
+                              </td>
                               <td className="py-2 pr-3">{c.email || "—"}</td>
                               <td className="py-2 pr-3 max-w-[420px]">
                                 <div className="whitespace-pre-wrap wrapbreak-word">
@@ -729,7 +574,9 @@ export default function BlogEditor() {
                       </table>
                     </div>
                   ) : (
-                    <div className="text-sm text-gray-600">No comments yet.</div>
+                    <div className="text-sm text-gray-600">
+                      No comments yet.
+                    </div>
                   )}
                 </div>
 
@@ -771,7 +618,8 @@ export default function BlogEditor() {
           className="max-w-6xl mx-auto mt-6 text-xs"
           style={{ color: kuma.textMuted }}
         >
-          Editing article <b>{slugRO}</b>. Date is locked. Related articles and comments are managed here.
+          Editing article <b>{slugRO}</b>. Date is locked. Related articles and
+          comments are managed here.
         </div>
       </div>
     </section>
