@@ -25,6 +25,7 @@ const normalize = (data) => {
     author: data.author ?? data.byline ?? "",
     category: data.category ?? "",
     date: data.date ?? data.publishedAt ?? data.createdAt ?? "",
+    relatedIds: Array.isArray(data.relatedIds) ? data.relatedIds : [],
   };
 };
 
@@ -34,6 +35,7 @@ function CommentBox({ articleId }) {
   const [form, setForm] = useState({ name: "", email: "", text: "" });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  // const [related, setRelated] = useState([]); 
 
   const loadComments = async () => {
     try {
@@ -133,6 +135,7 @@ const ArticleView = () => {
   const params = useParams();
   const slugOrId = params.slug ?? params.articleId ?? params.id ?? "";
   const [article, setArticle] = useState(null); // null = loading, undefined = not found
+  const [related, setRelated] = useState([]);
 
   // Scroll to top and load article
   useEffect(() => {
@@ -166,6 +169,26 @@ const ArticleView = () => {
         }
 
         setArticle(normalized);
+
+     // Load related articles (if any)
+       const relIds = Array.isArray(normalized.relatedIds) ? normalized.relatedIds : [];
+       if (relIds.length) {
+         try {
+           const reqs = relIds.map((id) => api.get(`/kuma-articles/by-id/${id}`));
+const relResults = await Promise.allSettled(reqs);
+const relDocs = relResults
+  .filter((r) => r.status === "fulfilled" && r.value?.data)
+  .map((r) => normalize(r.value.data));
+setRelated(relDocs);
+
+         } catch (e) {
+           console.error("Failed to load related articles", e);
+           setRelated([]);
+         }
+       } else {
+         setRelated([]);
+       }
+
       } catch (err) {
         console.error("Error fetching article:", err);
         if (!cancelled) setArticle(undefined);
@@ -251,21 +274,26 @@ const ArticleView = () => {
           <h3 className="text-[#a59f0e] text-lg font-semibold mb-3 mt-9">
             Related Articles
           </h3>
-          <div className="space-y-4 w-[80%] flex flex-col items-center">
-            {/* Example related card (placeholder for future related logic) */}
-            <Link to={`/articles/${article.slug}`} className="w-full">
-              <div className="bg-[#717b61] rounded-4xl shadow p-3 w-full">
-                <img
-                  src={article1}
-                  alt="related-1"
-                  className="rounded-4xl mb-2 w-full object-cover"
-                />
-                <p className="text-sm font-medium text-white text-center">
-                  THC-Infused Beverage Drinkers Are Consuming Less Alcohol
-                </p>
-              </div>
-            </Link>
-          </div>
+ <div className="space-y-4 w-[80%] flex flex-col items-center">
+   {related.length ? (
+     related.map((r) => (
+       <Link key={r._id} to={`/articles/${r.slug}`} className="w-full">
+         <div className="bg-[#717b61] rounded-4xl shadow p-3 w-full">
+           <img
+             src={r.imageUrl || article1}
+             alt={r.title}
+             className="rounded-4xl mb-2 w-full object-cover"
+           />
+           <p className="text-sm font-medium text-white text-center line-clamp-2">
+             {r.title}
+           </p>
+         </div>
+       </Link>
+     ))
+   ) : (
+     <div className="text-xs text-white/80">No related articles yet.</div>
+   )}
+ </div>
 
           <h3 className="text-[#a59f0e] text-lg font-semibold mt-6 mb-3">
             Related Products

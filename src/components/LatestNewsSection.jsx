@@ -19,12 +19,21 @@ const LatestNewsSection = () => {
       try {
         const { data } = await api.get("/kuma-articles", {
           params: {
-            category: "General Articles",
+            tag: "general-article",   // 🔑 fetch only this tag from backend
             limit: 3,
             // status: "posted",
           },
         });
-        setArticles(Array.isArray(data) ? data : []);
+        // defensive client-side filter in case backend returns extras
+        const list = Array.isArray(data) ? data : [];
+        setArticles(
+          list.filter(a =>
+            (a?.tags || a?.tag || [])
+              .toString()
+              .toLowerCase()
+              .includes("general-article")
+          )
+        );
       } catch (err) {
         console.error("Failed to load general articles:", err);
         setArticles([]);
@@ -62,7 +71,7 @@ const LatestNewsSection = () => {
             ))}
           </div>
         ) : articles.length === 0 ? (
-          <p className="text-gray-200 text-sm">No General Articles available yet.</p>
+          <p className="text-gray-200 text-sm">No posts tagged “General Article” yet.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-center">
             {articles.map((article, index) => {
@@ -73,7 +82,7 @@ const LatestNewsSection = () => {
               // Prefer slug route when available
               const to = article?.slug
                 ? `/articles/${article.slug}`
-                : "/articles?category=General%20Articles";
+                : "/articles?tag=general-article";
 
               return (
                 <div
@@ -103,7 +112,7 @@ const LatestNewsSection = () => {
         )}
 
         <div className="mt-12 flex flex-col items-center space-y-2 text-xs tracking-widest uppercase">
-          <Link to="/articles?category=General%20Articles">
+          <Link to="/articles?tag=general-article">
             <button className="bg-[#343434] px-8 py-2 text-[#e6e55c] hover:bg-[#3b3b3b] rounded-md">
               VIEW ALL GENERAL ARTICLES
             </button>

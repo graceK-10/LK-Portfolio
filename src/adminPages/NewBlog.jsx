@@ -1,18 +1,16 @@
+// src/pages/BlogNew.jsx
 import { useState, useEffect, useContext, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { api } from "../lib/api";
-import ReactQuill from '../shims/react-quill';
-
-// NOTE: We avoid react-quill to keep React 19 happy. Using a robust textarea for now.
-// If you want TipTap later, it's a clean swap (see note at bottom).
 
 // If your context is different, swap this import:
 import { UserContext } from "../context/UserContext"; // or "../context/ContextProvider"
 
+const POST_ENDPOINT = "/kuma-articles"; // change to "/blogs" if needed
+
 const KUMA_TAGS = [
-  // tailor to your Kuma content taxonomy
   "Noxy's Note",
   "PTA",
   "Living Library",
@@ -23,6 +21,17 @@ const KUMA_TAGS = [
   "Johann Male Power",
   "Mirishin Female Power",
 ];
+
+const DISPLAY_CATEGORY_BY_TAG = {
+  pta: "PTA",
+  "living-library": "Living Library",
+  "altered-state": "Altered State",
+  "noxy-editor": "Noxy Editor",
+  "brett-editor": "Brett Editor",
+  "johann-male-power": "Johann Male Power",
+  "mirishin-female-power": "Mirishin Female Power",
+  "general-article": "General Article",
+};
 
 const kuma = {
   bg: "#fff",
@@ -55,6 +64,7 @@ export default function BlogNew() {
   const [imageUrl, setImageUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
 
   // preview revoke
   useEffect(() => {
@@ -88,17 +98,29 @@ export default function BlogNew() {
     );
   };
 
+  // Requires: const [showPopup, setShowPopup] = useState(false);
+  // Optional: const navigate = useNavigate();
+
   async function handleSubmit(e) {
     e.preventDefault();
     if (!canSubmit || submitting) return;
+
+    const REDIRECT_AFTER_SAVE = true; // set true if you want to navigate after popup
+    const REDIRECT_PATH = "/admin/content";
+
     setSubmitting(true);
     setError("");
 
     try {
-      const isoDate = startDate.toISOString();
+      const isoDate = startDate?.toISOString?.();
+      if (!isoDate) {
+        setError("Please choose a valid date and time.");
+        setSubmitting(false);
+        return;
+      }
 
       // Upload image if provided
-      let finalImageUrl = imageUrl?.trim() || "";
+      let finalImageUrl = (imageUrl || "").trim();
       if (file) {
         const formData = new FormData();
         formData.append("file", file);
@@ -110,17 +132,25 @@ export default function BlogNew() {
       }
 
       if (!finalImageUrl || finalImageUrl.startsWith("blob:")) {
-        setError("Please upload an image or paste a valid permanent image URL.");
+        setError(
+          "Please upload an image or paste a valid permanent image URL."
+        );
         setSubmitting(false);
         return;
       }
 
+      // Tags → normalized & deduped
       const normalizedSelected = selectedTags.map(normalizeTag);
       const withBreaking = normalizedSelected.includes("breaking");
       const normalizedTags = Array.from(
         new Set([...normalizedSelected, ...(withBreaking ? ["breaking"] : [])])
       );
 
+      // Derive display category from first known tag (fallback to General)
+      const primaryTag = normalizedTags.find((t) => DISPLAY_CATEGORY_BY_TAG[t]);
+      const category = DISPLAY_CATEGORY_BY_TAG[primaryTag] || "General Article";
+
+      // Build post payload
       const newPost = {
         id: slugify(title),
         name,
@@ -134,45 +164,70 @@ export default function BlogNew() {
         title,
         subheading,
         imageUrl: finalImageUrl,
+        image: finalImageUrl,
         content,
         timestamp: new Date().toISOString(),
         tags: normalizedTags,
+        category,
         comments: [],
-        status: (authenticated?.role || "").toLowerCase() === "admin" ? "posted" : "pending",
+        status:
+          (authenticated?.role || "").toLowerCase() === "admin"
+            ? "posted"
+            : "pending",
+        // spotlightIndex,
       };
 
-      const res = await api.post("/blogs", newPost);
+      // NOTE: ensure POST_ENDPOINT is defined
+      const res = await api.post(POST_ENDPOINT, newPost);
+
       if (res?.status === 200 || res?.status === 201) {
-        // Spotlight is optional; wire your own service if needed
-        // if (spotlightIndex !== -1) await setSpotlightPost(newPost.id, newPost, spotlightIndex);
-        navigate("/"); // or navigate to /kuma/articles
+        // success popup for 3s
+        setShowPopup(true);
+        setTimeout(() => {
+          setShowPopup(false);
+          if (REDIRECT_AFTER_SAVE && typeof navigate === "function") {
+            navigate(REDIRECT_PATH);
+          }
+        }, 3000);
       } else {
         setError("Failed to create post.");
       }
     } catch (err) {
       console.error("Create post error:", err);
-      setError(err?.response?.data?.message || err?.message || "Error creating post.");
+      setError(
+        err?.response?.data?.message || err?.message || "Error creating post."
+      );
     } finally {
       setSubmitting(false);
     }
   }
 
-return (
-  <section
-    className="min-h-screen w-full mt-10 rounded-2xl"
-    style={{ color: kuma.text }}
-  >
-    {/* Almost full width */}
-    <div className="mx-auto max-w-full px-4 md:px-0">
-      <div
-        className="w-full rounded-2xl shadow-2xl"
-        style={{ background: kuma.card, border: `1px solid ${kuma.border}` }}
-      >
-        <form onSubmit={handleSubmit} className="p-6 md:p-10">
-          {/* Logged in banner */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs md:text-sm" style={{ color: kuma.textMuted }}>
-              Logged in as{" "}
+  return (
+    <section
+      className="min-h-screen w-full mt-10 rounded-2xl"
+      style={{ color: kuma.text }}
+    >
+      {showPopup && (
+        <div className="fixed inset-0 z-100 flex items-center justify-center">
+          <div className="rounded-xl bg-green-500 text-white px-6 py-4 shadow-2xl text-center">
+            Article saved successfully! Redirecting…
+          </div>
+        </div>
+      )}
+      {/* Almost full width */}
+      <div className="mx-auto max-w-full px-4 md:px-0">
+        <div
+          className="w-full rounded-2xl shadow-2xl"
+          style={{ background: kuma.card, border: `1px solid ${kuma.border}` }}
+        >
+          <form onSubmit={handleSubmit} className="p-6 md:p-10">
+            {/* Logged in banner */}
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <p
+                className="text-xs md:text-sm"
+                style={{ color: kuma.textMuted }}
+              >
+                Logged in as{" "}
                 <strong style={{ color: kuma.text }}>
                   {authenticated?.username ||
                     authenticated?.name ||
@@ -241,7 +296,7 @@ return (
                   />
                 </div>
 
-                                {/* Image URL */}
+                {/* Image URL */}
                 <div>
                   <label className="block mb-2" style={{ color: kuma.text }}>
                     Or paste image URL
@@ -264,77 +319,79 @@ return (
                 </div>
 
                 {/* Image upload */}
-<div>
-  <label
-    className="block mb-2 px-2 py-1 rounded"
-    style={{
-      color: kuma.text,
-      backgroundColor: "#fff",
-    }}
-  >
-    Upload cover image
-  </label>
+                <div>
+                  <label
+                    className="block mb-2 px-2 py-1 rounded"
+                    style={{
+                      color: kuma.text,
+                      backgroundColor: "#fff",
+                    }}
+                  >
+                    Upload cover image
+                  </label>
 
-  <input
-    type="file"
-    accept="image/*"
-    onChange={(e) => setFile(e.target.files?.[0] || null)}
-    className="w-full text-sm px-4 py-3 rounded-lg"
-    style={{ color: kuma.text, backgroundColor: "#E5E7EB", }}
-  />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                    className="w-full text-sm px-4 py-3 rounded-lg"
+                    style={{ color: kuma.text, backgroundColor: "#E5E7EB" }}
+                  />
 
-  {previewUrl && (
-    <div className="mt-3">
-      <img
-        src={previewUrl}
-        alt="Preview"
-        className="rounded-lg max-h-48 object-cover"
-        style={{
-          border: `1px solid ${kuma.border}`,
-          background: "#000",
-        }}
-      />
-    </div>
-  )}
-</div>
+                  {previewUrl && (
+                    <div className="mt-3">
+                      <img
+                        src={previewUrl}
+                        alt="Preview"
+                        className="rounded-lg max-h-48 object-cover"
+                        style={{
+                          border: `1px solid ${kuma.border}`,
+                          background: "#000",
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
 
+                {/* Tags */}
+                <div>
+                  <label className="block mb-2" style={{ color: kuma.text }}>
+                    Categories
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {KUMA_TAGS.map((tag) => {
+                      const active = selectedTags.includes(tag);
+                      return (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => toggleTag(tag)}
+                          className="px-3 py-2 rounded-full text-xs md:text-sm font-semibold transition-all"
+                          style={{
+                            background: active ? kuma.gold : "#E5E7EB",
+                            color: active ? "#000" : kuma.text,
+                            border: `1px solid ${
+                              active ? kuma.gold2 : kuma.border
+                            }`,
+                          }}
+                        >
+                          {tag}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-{/* Tags */}
-<div>
-  <label className="block mb-2" style={{ color: kuma.text }}>
-    Categories
-  </label>
-  <div className="flex flex-wrap gap-2">
-    {KUMA_TAGS.map((tag) => {
-      const active = selectedTags.includes(tag);
-      return (
-        <button
-          key={tag}
-          type="button"
-          onClick={() => toggleTag(tag)}
-          className="px-3 py-2 rounded-full text-xs md:text-sm font-semibold transition-all"
-          style={{
-            background: active ? kuma.gold : "#E5E7EB", // default gray bg, gold when active
-            color: active ? "#000" : kuma.text,
-            border: `1px solid ${active ? kuma.gold2 : kuma.border}`,
-          }}
-        >
-          {tag}
-        </button>
-      );
-    })}
-  </div>
-</div>
-
-
-                {/* Spotlight */}
+                {/* Spotlight (optional) */}
                 <div>
                   <label className="block mb-2" style={{ color: kuma.text }}>
                     Spotlight placement
                   </label>
                   <select
                     value={spotlightIndex}
-                    onChange={(e) => setSpotlightIndex(parseInt(e.target.value))}
+                    onChange={(e) =>
+                      setSpotlightIndex(parseInt(e.target.value))
+                    }
                     className="w-full px-4 py-2 rounded-lg outline-none"
                     style={{
                       background: "#E5E7EB",
@@ -347,10 +404,6 @@ return (
                     <option value={1}>Secondary Spotlight</option>
                   </select>
                 </div>
-
-                
-
-
               </div>
 
               {/* RIGHT COLUMN (spans two) */}
@@ -453,8 +506,12 @@ return (
         </div>
 
         {/* Footer hint */}
-        <div className="max-w-6xl mx-auto mt-6 text-xs" style={{ color: kuma.textMuted }}>
-          Slug and tags are auto-normalized. Status is “posted” for admins, “pending” for editors.
+        <div
+          className="max-w-6xl mx-auto mt-6 text-xs"
+          style={{ color: kuma.textMuted }}
+        >
+          Slug and tags are auto-normalized. Status is “posted” for admins,
+          “pending” for editors.
         </div>
       </div>
     </section>
