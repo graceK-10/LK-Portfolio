@@ -1,25 +1,39 @@
-import React from 'react'
-import HeroSection from '../components/HeroSection'
-import AboutUsSection from '../components/AboutUsSection'
-import EditorsPickSection from '../components/EditorsPickSection'
-import ChroniclesSection from '../components/ChroniclesSection'
-import LatestNewsSection from '../components/LatestNewsSection'
-import VoicesSection from '../components/VoicesSection'
-import Footer from '../components/Footer'
+// src/pages/HomePage.jsx
+import React from "react";
+import { Play } from "lucide-react";
+
+import HeroSection from "../components/HeroSection";
+import AboutUsSection from "../components/AboutUsSection";
+
+// Reels
+import ReelOne from "./ReelOne";
+import ReelTwo from "./ReelTwo";
+
+import BrandSchemeBanner from "../sections/BrandSchemeBanner";
+import Resume from "../sections/Resume";
+import BusinessCard from "../sections/BusinessCard";
+
+import Footer from "../components/Footer";
 
 const HomePage = () => {
-    return(
+  return (
+    <>
+      {/* Hero */}
+      <HeroSection />
 
-        <div className = "style = height:900px">
-            <HeroSection />
-            <AboutUsSection/>   
-            <EditorsPickSection/>
-            <ChroniclesSection/>
-            <LatestNewsSection/>
-            <VoicesSection/>
-            <Footer/>
-        </div>    
-    )
-}
+      {/* About */}
+      <AboutUsSection />
 
-export default HomePage
+      {/* Reels */}
+      <ReelOne />
+      <BrandSchemeBanner />
+      <ReelTwo />
+      <Resume />
+      <BusinessCard />
+
+      <Footer />
+    </>
+  );
+};
+
+export default HomePage;

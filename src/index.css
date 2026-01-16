@@ -4,14 +4,43 @@
 
 /* --- Tailwind theme --- */
 @theme {
-  --font-cmu: "CMUSerifRoman", serif;
-    --font-cmu: "Merriweather", serif;
-  --font-sansAlt: "Open Sans", sans-serif;
+    /* Colors */
+  --color-charcoal: #2E2E2E;
+  --color-mauve: #C7A0A8;
+  --color-ivory: #F9F6F2;
+  --color-white:#ffffff;
+  --color-gold: #D4AF37;
+  --color-sage: #B8C1A9;
+
+  /* fonts */
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+
+    /* Radii / shadows (optional) */
+  --radius-xl: 0.75rem;
+  --shadow-soft: 0 4px 20px hsl(0 0% 0%/0.08);
 }
 
 /* --- Base reset + global setup --- */
 @layer base {
-  html, body {
+  :root {
+    color: var(--color-charcoal);
+    background: var(--color-ivory);
+  }
+  body { font-family: var(--font-sans); }
+  .font-serif { font-family: var(--font-serif); }
+  .font-sansAlt { font-family: var(--font-sansAlt); }
+  .font-cmu { font-family: var(--font-cmu); }
+}
+
+/* Optional: handy utility aliases */
+@layer utilities {
+  .ring-gold { --tw-ring-color: var(--color-gold); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .rounded-xl { border-radius: var(--radius-xl); }
+}
+
+html, body {
     @apply m-0 p-0 overflow-x-hidden bg-black text-gray-900;
   }
 
@@ -20,7 +49,7 @@
   body {
     @apply font-[CMUSerifRoman];
   }
-}
+
 
 /* --- Optional: fallback font-family --- */
 body {
@@ -50,4 +79,11 @@ body {
   font-size: 1.1rem;
   font-family: 'Inter', sans-serif;
   color: #1a1a1a;
+}
+
+/* When the section bg is gold, mauve, or sage, force all .text-gold inside to charcoal */
+#brand-scheme[data-bg="gold"]  .text-gold,
+#brand-scheme[data-bg="mauve"] .text-gold,
+#brand-scheme[data-bg="sage"]  .text-gold {
+  color: var(--color-charcoal) !important;
 }
